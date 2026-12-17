@@ -1,0 +1,240 @@
+{
+  "api_version": 1,
+  "id": "cabinet-studio.calculator",
+  "version": "1.0.0",
+  "name": {
+    "en": "Cabinetmaker Calculator",
+    "zh-Hans": "橱柜计算器"
+  },
+  "description": {
+    "en": "Scratchpad calculations for cabinet making. It never reads or edits your job.",
+    "zh-Hans": "橱柜制作的计算草稿。它不会读取或修改您的项目。"
+  },
+  "tools": [
+    {
+      "id": "equal_inset_fronts",
+      "name": {
+        "en": "Equal inset fronts",
+        "zh-Hans": "等分内嵌门板"
+      },
+      "description": {
+        "en": "Divide an opening into equal fronts using the gaps you enter. Use the opening width for doors or its height for stacked fronts.",
+        "zh-Hans": "用输入的缝隙把开口等分成门板。门用开口宽度，叠放门板用开口高度。"
+      },
+      "inputs": [
+        {
+          "id": "span_mm",
+          "label": {
+            "en": "Opening span",
+            "zh-Hans": "开口尺寸"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        },
+        {
+          "id": "front_count",
+          "label": {
+            "en": "Number of fronts",
+            "zh-Hans": "门板数量"
+          },
+          "kind": "count",
+          "min": 1,
+          "max": 1000
+        },
+        {
+          "id": "first_gap_mm",
+          "label": {
+            "en": "First reveal",
+            "zh-Hans": "首端缝隙"
+          },
+          "kind": "length",
+          "min": 0,
+          "max": 1000000
+        },
+        {
+          "id": "last_gap_mm",
+          "label": {
+            "en": "Last reveal",
+            "zh-Hans": "末端缝隙"
+          },
+          "kind": "length",
+          "min": 0,
+          "max": 1000000
+        },
+        {
+          "id": "between_gap_mm",
+          "label": {
+            "en": "Gap between fronts",
+            "zh-Hans": "门板间缝隙"
+          },
+          "kind": "length",
+          "min": 0,
+          "max": 1000000
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Size per front",
+            "zh-Hans": "每块门板尺寸"
+          },
+          "kind": "length"
+        }
+      ],
+      "invalid_input": {
+        "en": "The reveals use up the opening. Reduce the gaps or the front count.",
+        "zh-Hans": "缝隙用完了开口尺寸。请减小缝隙或减少门板数量。"
+      }
+    },
+    {
+      "id": "equal_shelf_spacing",
+      "name": {
+        "en": "Equal shelf spacing",
+        "zh-Hans": "等分层板间距"
+      },
+      "description": {
+        "en": "Divide the clear opening into equal gaps between shelves, including the top and bottom.",
+        "zh-Hans": "把净空高度等分为层板间隙，包含顶部和底部。"
+      },
+      "inputs": [
+        {
+          "id": "opening_mm",
+          "label": {
+            "en": "Opening height",
+            "zh-Hans": "开口高度"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        },
+        {
+          "id": "shelf_count",
+          "label": {
+            "en": "Number of shelves",
+            "zh-Hans": "层板数量"
+          },
+          "kind": "count",
+          "min": 1,
+          "max": 1000
+        },
+        {
+          "id": "thickness_mm",
+          "label": {
+            "en": "Shelf thickness",
+            "zh-Hans": "层板厚度"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Clear gap",
+            "zh-Hans": "净间隙"
+          },
+          "kind": "length"
+        }
+      ],
+      "invalid_input": {
+        "en": "The shelves use up the opening. Reduce the thickness or shelf count.",
+        "zh-Hans": "层板占满了开口高度。请减小厚度或减少层板数量。"
+      }
+    },
+    {
+      "id": "straight_strip_yield",
+      "name": {
+        "en": "Straight strip yield",
+        "zh-Hans": "直条出材数量"
+      },
+      "description": {
+        "en": "Count full strips from a usable stock width with one strip width and a kerf between strips. Enter usable stock after any edge trim.",
+        "zh-Hans": "按单一条宽和锯缝计算可用板材能出的完整直条数量，板材请输入修边后的可用宽度。"
+      },
+      "inputs": [
+        {
+          "id": "stock_mm",
+          "label": {
+            "en": "Usable stock width",
+            "zh-Hans": "可用板宽"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        },
+        {
+          "id": "strip_mm",
+          "label": {
+            "en": "Strip width",
+            "zh-Hans": "直条宽度"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        },
+        {
+          "id": "kerf_mm",
+          "label": {
+            "en": "Kerf",
+            "zh-Hans": "锯缝"
+          },
+          "kind": "length",
+          "min": 0,
+          "max": 1000000
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Full strips",
+            "zh-Hans": "完整直条"
+          },
+          "kind": "count"
+        }
+      ],
+      "invalid_input": {
+        "en": "Check the stock width, strip width and kerf.",
+        "zh-Hans": "请检查板宽、直条宽度和锯缝。"
+      }
+    },
+    {
+      "id": "convert_length",
+      "name": {
+        "en": "Length conversion",
+        "zh-Hans": "长度换算"
+      },
+      "description": {
+        "en": "Show the entered length in the other unit system. The guest does not round the value.",
+        "zh-Hans": "用另一种单位显示输入长度；计算过程不会舍入该数值。"
+      },
+      "inputs": [
+        {
+          "id": "length_mm",
+          "label": {
+            "en": "Length",
+            "zh-Hans": "长度"
+          },
+          "kind": "length",
+          "min": 0,
+          "max": 1000000
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Converted length",
+            "zh-Hans": "换算长度"
+          },
+          "kind": "length",
+          "units": "opposite"
+        }
+      ],
+      "invalid_input": {
+        "en": "Enter a valid length.",
+        "zh-Hans": "请输入有效长度。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "api_version": 1,
+  "id": "cabinet-studio.tool-assembly-calculator",
+  "version": "1.0.0",
+  "name": {
+    "en": "Tool Assembly Calculator",
+    "zh-Hans": "刀具总装计算器"
+  },
+  "description": {
+    "en": "Scratchpad dimensions for tool stickout, gauge length and insertion. It never reads or edits your job.",
+    "zh-Hans": "刀具伸出、组件总长与插入长度的尺寸草稿。它不会读取或修改您的项目。"
+  },
+  "tools": [
+    {
+      "id": "tool_assembly_stickout",
+      "name": {
+        "en": "Tool Assembly — Stickout",
+        "zh-Hans": "刀具总装 — 伸出长度"
+      },
+      "description": {
+        "en": "Derives stickout, assembly gauge length and insertion length from one measured dimension.",
+        "zh-Hans": "由一个测量尺寸推导伸出长度、组件总安装长度与插入长度。"
+      },
+      "inputs": [
+        {
+          "id": "overall_length_mm",
+          "label": {
+            "en": "Overall tool length",
+            "zh-Hans": "刀具总长度"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        },
+        {
+          "id": "holder_length_mm",
+          "label": {
+            "en": "Gauge to holder mouth",
+            "zh-Hans": "基准面至刀柄口距离"
+          },
+          "kind": "length",
+          "min": 0,
+          "max": 1000000
+        },
+        {
+          "id": "measurement_kind",
+          "label": {
+            "en": "Measured dimension",
+            "zh-Hans": "测量类型"
+          },
+          "kind": "choice",
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "en": "Insertion length",
+              "zh-Hans": "插入长度"
+            },
+            {
+              "en": "Stickout",
+              "zh-Hans": "伸出长度"
+            },
+            {
+              "en": "Measured gauge length",
+              "zh-Hans": "实测组件总长"
+            }
+          ]
+        },
+        {
+          "id": "measurement_mm",
+          "label": {
+            "en": "Measured value",
+            "zh-Hans": "测量值"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Stickout",
+            "zh-Hans": "伸出长度"
+          },
+          "kind": "length"
+        }
+      ],
+      "invalid_input": {
+        "en": "Check the dimensions: stickout and insertion must be positive, and insertion must be shorter than the overall tool length.",
+        "zh-Hans": "请检查尺寸：伸出长度与插入长度必须为正，且插入长度须小于刀具总长。"
+      }
+    },
+    {
+      "id": "tool_assembly_gauge",
+      "name": {
+        "en": "Tool Assembly — Gauge Length",
+        "zh-Hans": "刀具总装 — 组件总长"
+      },
+      "description": {
+        "en": "Derives stickout, assembly gauge length and insertion length from one measured dimension.",
+        "zh-Hans": "由一个测量尺寸推导伸出长度、组件总安装长度与插入长度。"
+      },
+      "inputs": [
+        {
+          "id": "overall_length_mm",
+          "label": {
+            "en": "Overall tool length",
+            "zh-Hans": "刀具总长度"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        },
+        {
+          "id": "holder_length_mm",
+          "label": {
+            "en": "Gauge to holder mouth",
+            "zh-Hans": "基准面至刀柄口距离"
+          },
+          "kind": "length",
+          "min": 0,
+          "max": 1000000
+        },
+        {
+          "id": "measurement_kind",
+          "label": {
+            "en": "Measured dimension",
+            "zh-Hans": "测量类型"
+          },
+          "kind": "choice",
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "en": "Insertion length",
+              "zh-Hans": "插入长度"
+            },
+            {
+              "en": "Stickout",
+              "zh-Hans": "伸出长度"
+            },
+            {
+              "en": "Measured gauge length",
+              "zh-Hans": "实测组件总长"
+            }
+          ]
+        },
+        {
+          "id": "measurement_mm",
+          "label": {
+            "en": "Measured value",
+            "zh-Hans": "测量值"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Assembly gauge length",
+            "zh-Hans": "组件总安装长度"
+          },
+          "kind": "length"
+        }
+      ],
+      "invalid_input": {
+        "en": "Check the dimensions: stickout and insertion must be positive, and insertion must be shorter than the overall tool length.",
+        "zh-Hans": "请检查尺寸：伸出长度与插入长度必须为正，且插入长度须小于刀具总长。"
+      }
+    },
+    {
+      "id": "tool_assembly_insertion",
+      "name": {
+        "en": "Tool Assembly — Insertion",
+        "zh-Hans": "刀具总装 — 插入长度"
+      },
+      "description": {
+        "en": "Derives stickout, assembly gauge length and insertion length from one measured dimension.",
+        "zh-Hans": "由一个测量尺寸推导伸出长度、组件总安装长度与插入长度。"
+      },
+      "inputs": [
+        {
+          "id": "overall_length_mm",
+          "label": {
+            "en": "Overall tool length",
+            "zh-Hans": "刀具总长度"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        },
+        {
+          "id": "holder_length_mm",
+          "label": {
+            "en": "Gauge to holder mouth",
+            "zh-Hans": "基准面至刀柄口距离"
+          },
+          "kind": "length",
+          "min": 0,
+          "max": 1000000
+        },
+        {
+          "id": "measurement_kind",
+          "label": {
+            "en": "Measured dimension",
+            "zh-Hans": "测量类型"
+          },
+          "kind": "choice",
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "en": "Insertion length",
+              "zh-Hans": "插入长度"
+            },
+            {
+              "en": "Stickout",
+              "zh-Hans": "伸出长度"
+            },
+            {
+              "en": "Measured gauge length",
+              "zh-Hans": "实测组件总长"
+            }
+          ]
+        },
+        {
+          "id": "measurement_mm",
+          "label": {
+            "en": "Measured value",
+            "zh-Hans": "测量值"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Insertion length",
+            "zh-Hans": "插入长度"
+          },
+          "kind": "length"
+        }
+      ],
+      "invalid_input": {
+        "en": "Check the dimensions: stickout and insertion must be positive, and insertion must be shorter than the overall tool length.",
+        "zh-Hans": "请检查尺寸：伸出长度与插入长度必须为正，且插入长度须小于刀具总长。"
+      }
+    },
+    {
+      "id": "stickout_ratio",
+      "name": {
+        "en": "Stickout Ratio",
+        "zh-Hans": "伸出比"
+      },
+      "description": {
+        "en": "Stickout divided by the cutting diameter.",
+        "zh-Hans": "伸出长度除以切削直径。"
+      },
+      "inputs": [
+        {
+          "id": "stickout_mm",
+          "label": {
+            "en": "Stickout",
+            "zh-Hans": "伸出长度"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        },
+        {
+          "id": "diameter_mm",
+          "label": {
+            "en": "Cutting diameter",
+            "zh-Hans": "切削直径"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Stickout / diameter ratio",
+            "zh-Hans": "伸出与直径比"
+          },
+          "kind": "number"
+        }
+      ],
+      "invalid_input": {
+        "en": "Enter a valid stickout and diameter.",
+        "zh-Hans": "请输入有效的伸出长度与切削直径。"
+      }
+    }
+  ]
+}

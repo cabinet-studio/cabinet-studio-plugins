@@ -1,0 +1,3 @@
+# Keep clippy's thresholds readable for a domain-heavy crate.
+too-many-arguments-threshold = 8
+type-complexity-threshold = 300

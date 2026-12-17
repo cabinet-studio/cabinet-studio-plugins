@@ -1,0 +1,10 @@
+# New dependency versions wait 7 days before Cargo may select them.
+# For an urgent update: CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow cargo update <crate> --precise <version>
+[registry]
+global-min-publish-age = "7 days"
+
+# Linux release builds link with mold (fast parallel ELF linker, installed by
+# release.yml's Linux job) plus identical-code folding. Scoped to the Linux
+# target only; macOS/Windows builds never see these flags.
+[target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "link-arg=-fuse-ld=mold", "-C", "link-arg=-Wl,--icf=all"]

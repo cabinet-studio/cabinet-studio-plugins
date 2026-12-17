@@ -1,0 +1,62 @@
+{
+  "api_version": 1,
+  "id": "example.edge-banding",
+  "version": "1.0.0",
+  "name": {
+    "en": "Edge Banding Allowance"
+  },
+  "description": {
+    "en": "Total banding length for a number of edges, including an allowance on every edge."
+  },
+  "tools": [
+    {
+      "id": "edge_banding",
+      "name": {
+        "en": "Edge Banding Allowance"
+      },
+      "description": {
+        "en": "Multiply the edge length by the number of edges, adding an allowance to each edge."
+      },
+      "inputs": [
+        {
+          "id": "edge_mm",
+          "label": {
+            "en": "Edge length"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        },
+        {
+          "id": "edge_count",
+          "label": {
+            "en": "Number of edges"
+          },
+          "kind": "count",
+          "min": 1,
+          "max": 1000
+        },
+        {
+          "id": "allowance_mm",
+          "label": {
+            "en": "Allowance per edge"
+          },
+          "kind": "length",
+          "min": 0,
+          "max": 1000000
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Total banding"
+          },
+          "kind": "length"
+        }
+      ],
+      "invalid_input": {
+        "en": "The banding length exceeds 1000000 mm. Reduce the edge length, count or allowance."
+      }
+    }
+  ]
+}
