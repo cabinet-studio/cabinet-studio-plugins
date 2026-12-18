@@ -59,7 +59,7 @@ cannot contain control or bidi-control characters. Descriptions and `invalid_inp
 Each package declares 1–16 tools; each tool declares 1–8 inputs. Every input has finite inclusive
 `min` and `max` with `min <= max`. General numeric bounds must lie in `[-1e9, 1e9]`; `length`
 bounds must lie in `[-1000000, 1000000]` mm. `count` bounds must be integral and non-negative.
-`kind` is `length` (mm), `count` (exact integer), `number` (unitless) or `choice`. A tool declares
+`kind` is `length` (mm), `count` (exact integer), `number` (unitless), `choice` or `text`. A tool declares
 `outputs` (1–8 entries); each output has `label` and `kind` (`length`, `count` or `number`), plus
 an optional `units`: `same` (the default) or `opposite`. `opposite` is legal only for a `length`
 output and displays that result in the other unit system from the current job setting; length
@@ -97,11 +97,24 @@ pub extern "C" fn edge_banding(edge_mm: f64, edge_count: f64, allowance_mm: f64)
 }
 ```
 
+### Text tools
+
+A tool may instead declare exactly one `text` input and one `text` output (`min`/`max` must be
+`0`/`0`); text never mixes with numeric fields. The guest export then has signature
+`(ptr: i32, len: i32) -> result_ptr: i32` and the module must also export `memory` and
+`cs_alloc(len: i32) -> ptr: i32`, which hands out writable guest memory. The host writes the
+expression (at most 1024 UTF-8 bytes) at the allocated pointer, calls the tool, and reads a
+`u32` little-endian length followed by the UTF-8 result (at most 512 bytes) at the returned
+pointer. Returning `-1` — or an empty result — means "cannot evaluate" and shows the tool's
+`invalid_input` text. Text calls get a 20,000,000 fuel budget instead of 1,000,000; the store is
+still fresh per call, so no state crosses expressions. The bundled `fend-calculator` guest wraps
+the `fend-core` crate (MIT) this way; it is a Cargo project, unlike the single-file guests.
+
 Standalone Rust 2024 source, no workspace crates, no file, network, thread, clock or other OS
 access. The module must have no imports (including WASI), no start section, no pointers, no host
 object handles and no persistent guest state. Every declared export is checked at install/enable
-time; other exports are ignored. A fresh interpreter store is used per calculation. The host
-allows no more than 1,000,000 fuel for instantiation and the call, one instance, one memory up to
+time; other exports are ignored. A fresh interpreter store is used per calculation. The host allows no more than 1,000,000 fuel for instantiation and a numeric call (20,000,000 for a text
+call), one instance, one memory up to
 16 MiB, one table up to 1024 entries, and traps on growth failure; tail calls, memory64,
 multi-memory and custom page sizes are disabled. Inputs are validated again by the host before
 the call. Returning NaN means "these entered values are incompatible" and shows that tool's

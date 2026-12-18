@@ -1,0 +1,51 @@
+{
+  "api_version": 1,
+  "id": "cabinet-studio.fend",
+  "version": "1.0.0",
+  "name": {
+    "en": "Fend calculator",
+    "zh-Hans": "Fend 计算器"
+  },
+  "description": {
+    "en": "Unit-aware expression calculator powered by fend (printfn/fend). Type an expression such as `20 ml to tsp`, `20% of 30 cm` or `sqrt((600 mm)^2 + (800 mm)^2)`. It never reads or edits your job.",
+    "zh-Hans": "由 fend（printfn/fend）驱动的带单位表达式计算器。输入如 `20 ml to tsp`、`20% of 30 cm` 或 `sqrt((600 mm)^2 + (800 mm)^2)`。它不会读取或修改您的项目。"
+  },
+  "tools": [
+    {
+      "id": "evaluate",
+      "name": {
+        "en": "Evaluate expression",
+        "zh-Hans": "计算表达式"
+      },
+      "description": {
+        "en": "Evaluate one arithmetic expression with units, percentages and dates. Dates use the @YYYY-MM-DD form, for example `@2026-01-01 + 17 days`.",
+        "zh-Hans": "计算一个带单位、百分比和日期的算术表达式。日期使用 @YYYY-MM-DD 形式，例如 `@2026-01-01 + 17 days`。"
+      },
+      "inputs": [
+        {
+          "id": "expression",
+          "label": {
+            "en": "Expression",
+            "zh-Hans": "表达式"
+          },
+          "kind": "text",
+          "min": 0,
+          "max": 0
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Result",
+            "zh-Hans": "结果"
+          },
+          "kind": "text"
+        }
+      ],
+      "invalid_input": {
+        "en": "I cannot evaluate that expression, or its result is too long to show. Try a unit conversion such as `20 ml to tsp`.",
+        "zh-Hans": "无法计算该表达式，或结果过长无法显示。请试试 `20 ml to tsp` 这类单位换算。"
+      }
+    }
+  ]
+}

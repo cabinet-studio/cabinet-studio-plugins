@@ -1,0 +1,19 @@
+[package]
+name = "fend-calculator-guest"
+version = "1.0.0"
+edition = "2021"
+publish = false
+description = "Text guest wrapping fend-core for the desktop plugin host (see docs/desktop-plugin-api.md)."
+
+[lib]
+name = "guest"
+crate-type = ["cdylib"]
+
+[dependencies]
+fend-core = "=1.5.9"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = "symbols"
+panic = "abort"
