@@ -12,7 +12,7 @@ the compile-time `csd-plugin` traits used inside the engine.
 ```
 
 No archives, native libraries, paths, URLs or extra keys. The whole file may be at most
-384 KiB and the decoded module at most 256 KiB. The module must start with the Wasm magic
+1536 KiB and the decoded module at most 1024 KiB. The module must start with the Wasm magic
 `\0asm` and core module version 1.
 
 ## Manifest

@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 MAX_MANIFEST_BYTES = 128 * 1024
-MAX_WASM_BYTES = 256 * 1024
+MAX_WASM_BYTES = 1024 * 1024
 
 
 def main(argv: list[str]) -> int:
