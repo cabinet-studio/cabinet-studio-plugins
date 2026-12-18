@@ -68,6 +68,12 @@ inputs are always entered in the current job setting. The singular
 Length inputs are accepted at 0.001 mm resolution; length results are displayed to at most
 3 mm or 4 inch decimals.
 
+A `number` input or output may also set `"display": "date"` (`plain` is the default and may be
+omitted) to be shown as a calendar date instead of a plain number. The value on the wire is a
+whole day count since 1970-01-01, negative for earlier dates, so guests do date arithmetic with
+ordinary `f64` math; the host renders `YYYY-MM-DD` and gives date inputs a date field. `date` is
+rejected on any other kind.
+
 A `choice` input declares `options` (2–8 localized labels; `options` on any other kind is
 rejected) and renders as a selector in the host form. Its value crosses into the guest as the
 selected option's ordinal (`0.0`, `1.0`, …) in input order — guests must round and range-check it

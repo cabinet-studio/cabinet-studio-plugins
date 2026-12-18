@@ -1,7 +1,7 @@
 {
   "api_version": 1,
   "id": "cabinet-studio.calculator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": {
     "en": "Cabinetmaker Calculator",
     "zh-Hans": "橱柜计算器"
@@ -234,6 +234,723 @@
       "invalid_input": {
         "en": "Enter a valid length.",
         "zh-Hans": "请输入有效长度。"
+      }
+    },
+    {
+      "id": "panel_diagonal",
+      "name": {
+        "en": "Panel diagonal",
+        "zh-Hans": "板件对角线"
+      },
+      "description": {
+        "en": "Diagonal of a rectangular panel: the squaring check. Width squared plus height squared, square-rooted.",
+        "zh-Hans": "矩形板件的对角线，用于检查是否方正：宽度的平方加高度的平方再开方。"
+      },
+      "inputs": [
+        {
+          "id": "width_mm",
+          "label": {
+            "en": "Panel width",
+            "zh-Hans": "板件宽度"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        },
+        {
+          "id": "height_mm",
+          "label": {
+            "en": "Panel height",
+            "zh-Hans": "板件高度"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Diagonal",
+            "zh-Hans": "对角线"
+          },
+          "kind": "length"
+        }
+      ],
+      "invalid_input": {
+        "en": "Check the panel width and height.",
+        "zh-Hans": "请检查板件宽度和高度。"
+      }
+    },
+    {
+      "id": "edge_banding_perimeter",
+      "name": {
+        "en": "Edge banding length",
+        "zh-Hans": "封边长度"
+      },
+      "description": {
+        "en": "Banding length around a rectangular panel: twice the width plus twice the height.",
+        "zh-Hans": "矩形板件四周的封边长度：宽度的两倍加高度的两倍。"
+      },
+      "inputs": [
+        {
+          "id": "width_mm",
+          "label": {
+            "en": "Panel width",
+            "zh-Hans": "板件宽度"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        },
+        {
+          "id": "height_mm",
+          "label": {
+            "en": "Panel height",
+            "zh-Hans": "板件高度"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Banding length",
+            "zh-Hans": "封边长度"
+          },
+          "kind": "length"
+        }
+      ],
+      "invalid_input": {
+        "en": "Check the panel width and height.",
+        "zh-Hans": "请检查板件宽度和高度。"
+      }
+    },
+    {
+      "id": "panel_area",
+      "name": {
+        "en": "Panel area",
+        "zh-Hans": "板件面积"
+      },
+      "description": {
+        "en": "Panel area in square metres: width times height, both converted to metres.",
+        "zh-Hans": "以平方米计的板件面积：宽度乘高度，均换算为米。"
+      },
+      "inputs": [
+        {
+          "id": "width_mm",
+          "label": {
+            "en": "Panel width",
+            "zh-Hans": "板件宽度"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        },
+        {
+          "id": "height_mm",
+          "label": {
+            "en": "Panel height",
+            "zh-Hans": "板件高度"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Area (square metres)",
+            "zh-Hans": "面积（平方米）"
+          },
+          "kind": "number"
+        }
+      ],
+      "invalid_input": {
+        "en": "Check the panel width and height.",
+        "zh-Hans": "请检查板件宽度和高度。"
+      }
+    },
+    {
+      "id": "overlay_front_size",
+      "name": {
+        "en": "Overlay front size",
+        "zh-Hans": "覆盖门板尺寸"
+      },
+      "description": {
+        "en": "Front size for a full overlay on both sides: opening plus twice the overlay.",
+        "zh-Hans": "两侧全盖时的门板尺寸：开口尺寸加两倍覆盖量。"
+      },
+      "inputs": [
+        {
+          "id": "opening_mm",
+          "label": {
+            "en": "Opening size",
+            "zh-Hans": "开口尺寸"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        },
+        {
+          "id": "overlay_mm",
+          "label": {
+            "en": "Overlay per side",
+            "zh-Hans": "单侧覆盖量"
+          },
+          "kind": "length",
+          "min": 0,
+          "max": 1000000
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Front size",
+            "zh-Hans": "门板尺寸"
+          },
+          "kind": "length"
+        }
+      ],
+      "invalid_input": {
+        "en": "Check the opening and the overlay.",
+        "zh-Hans": "请检查开口尺寸和覆盖量。"
+      }
+    },
+    {
+      "id": "material_cost",
+      "name": {
+        "en": "Material cost",
+        "zh-Hans": "材料成本"
+      },
+      "description": {
+        "en": "Cost of a running length at a price per metre.",
+        "zh-Hans": "按每米单价计算一段长度的成本。"
+      },
+      "inputs": [
+        {
+          "id": "length_mm",
+          "label": {
+            "en": "Length",
+            "zh-Hans": "长度"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        },
+        {
+          "id": "price_per_metre",
+          "label": {
+            "en": "Price per metre",
+            "zh-Hans": "每米单价"
+          },
+          "kind": "number",
+          "min": 0,
+          "max": 1000000
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Cost",
+            "zh-Hans": "成本"
+          },
+          "kind": "number"
+        }
+      ],
+      "invalid_input": {
+        "en": "Check the length and the price.",
+        "zh-Hans": "请检查长度和单价。"
+      }
+    },
+    {
+      "id": "percentage",
+      "name": {
+        "en": "Percentage",
+        "zh-Hans": "百分比"
+      },
+      "description": {
+        "en": "Mode picks the formula. Of: Percent % of Value. What is: Value is Percent % of the result. Add / Subtract: Value plus or minus Percent %. Change: Percent is the old value and Value the new one, as a %.",
+        "zh-Hans": "模式决定公式。求值：数值乘以百分比 %。反求：数值占百分比 %，求总数。加 / 减：数值加或减百分比 %。变化：百分比为旧值，数值为新值，结果为变化百分比。"
+      },
+      "inputs": [
+        {
+          "id": "mode",
+          "label": {
+            "en": "Mode",
+            "zh-Hans": "模式"
+          },
+          "kind": "choice",
+          "min": 0,
+          "max": 4,
+          "options": [
+            {
+              "en": "Of",
+              "zh-Hans": "求值"
+            },
+            {
+              "en": "What is",
+              "zh-Hans": "反求"
+            },
+            {
+              "en": "Add %",
+              "zh-Hans": "加 %"
+            },
+            {
+              "en": "Subtract %",
+              "zh-Hans": "减 %"
+            },
+            {
+              "en": "Change",
+              "zh-Hans": "变化"
+            }
+          ]
+        },
+        {
+          "id": "percent",
+          "label": {
+            "en": "Percent (%) / old value",
+            "zh-Hans": "百分比（%）/旧值"
+          },
+          "kind": "number",
+          "min": -1000000,
+          "max": 1000000
+        },
+        {
+          "id": "value",
+          "label": {
+            "en": "Value",
+            "zh-Hans": "数值"
+          },
+          "kind": "number",
+          "min": -1000000,
+          "max": 1000000
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Result",
+            "zh-Hans": "结果"
+          },
+          "kind": "number"
+        }
+      ],
+      "invalid_input": {
+        "en": "Check the percent and the value.",
+        "zh-Hans": "请检查百分比和数值。"
+      }
+    },
+    {
+      "id": "scale_with_percent",
+      "name": {
+        "en": "Scale with percent",
+        "zh-Hans": "按比例缩放"
+      },
+      "description": {
+        "en": "Multiply a length by a factor, then add a percent on top.",
+        "zh-Hans": "先把长度乘以倍数，再按百分比增减。"
+      },
+      "inputs": [
+        {
+          "id": "base_mm",
+          "label": {
+            "en": "Length",
+            "zh-Hans": "长度"
+          },
+          "kind": "length",
+          "min": 0.001,
+          "max": 1000000
+        },
+        {
+          "id": "factor",
+          "label": {
+            "en": "Factor",
+            "zh-Hans": "倍数"
+          },
+          "kind": "number",
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "id": "percent",
+          "label": {
+            "en": "Percent (%)",
+            "zh-Hans": "百分比（%）"
+          },
+          "kind": "number",
+          "min": -100,
+          "max": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Scaled length",
+            "zh-Hans": "缩放后长度"
+          },
+          "kind": "length"
+        }
+      ],
+      "invalid_input": {
+        "en": "Check the length, factor and percent.",
+        "zh-Hans": "请检查长度、倍数和百分比。"
+      }
+    },
+    {
+      "id": "convert_length_units",
+      "name": {
+        "en": "Convert length units",
+        "zh-Hans": "长度单位换算"
+      },
+      "description": {
+        "en": "Show a length in another unit. The length is entered in the app's current unit.",
+        "zh-Hans": "用其他单位显示长度。长度按应用当前单位输入。"
+      },
+      "inputs": [
+        {
+          "id": "length_mm",
+          "label": {
+            "en": "Length",
+            "zh-Hans": "长度"
+          },
+          "kind": "length",
+          "min": 0,
+          "max": 1000000
+        },
+        {
+          "id": "show_as",
+          "label": {
+            "en": "Show as",
+            "zh-Hans": "显示为"
+          },
+          "kind": "choice",
+          "min": 0,
+          "max": 4,
+          "options": [
+            {
+              "en": "mm"
+            },
+            {
+              "en": "cm"
+            },
+            {
+              "en": "m"
+            },
+            {
+              "en": "in",
+              "zh-Hans": "英寸"
+            },
+            {
+              "en": "ft",
+              "zh-Hans": "英尺"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Converted value",
+            "zh-Hans": "换算值"
+          },
+          "kind": "number"
+        }
+      ],
+      "invalid_input": {
+        "en": "Enter a valid length.",
+        "zh-Hans": "请输入有效长度。"
+      }
+    },
+    {
+      "id": "convert_volume",
+      "name": {
+        "en": "Convert volume",
+        "zh-Hans": "体积换算"
+      },
+      "description": {
+        "en": "Convert a volume between ml, l, tsp, tbsp, cup and US fluid ounces.",
+        "zh-Hans": "在毫升、升、茶匙、汤匙、杯和美制液体盎司之间换算体积。"
+      },
+      "inputs": [
+        {
+          "id": "value",
+          "label": {
+            "en": "Value",
+            "zh-Hans": "数值"
+          },
+          "kind": "number",
+          "min": -1000000,
+          "max": 1000000
+        },
+        {
+          "id": "from_unit",
+          "label": {
+            "en": "From",
+            "zh-Hans": "从"
+          },
+          "kind": "choice",
+          "min": 0,
+          "max": 5,
+          "options": [
+            {
+              "en": "ml"
+            },
+            {
+              "en": "l"
+            },
+            {
+              "en": "tsp",
+              "zh-Hans": "茶匙"
+            },
+            {
+              "en": "tbsp",
+              "zh-Hans": "汤匙"
+            },
+            {
+              "en": "cup",
+              "zh-Hans": "杯"
+            },
+            {
+              "en": "fl oz",
+              "zh-Hans": "液体盎司"
+            }
+          ]
+        },
+        {
+          "id": "to_unit",
+          "label": {
+            "en": "To",
+            "zh-Hans": "转为"
+          },
+          "kind": "choice",
+          "min": 0,
+          "max": 5,
+          "options": [
+            {
+              "en": "ml"
+            },
+            {
+              "en": "l"
+            },
+            {
+              "en": "tsp",
+              "zh-Hans": "茶匙"
+            },
+            {
+              "en": "tbsp",
+              "zh-Hans": "汤匙"
+            },
+            {
+              "en": "cup",
+              "zh-Hans": "杯"
+            },
+            {
+              "en": "fl oz",
+              "zh-Hans": "液体盎司"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Converted value",
+            "zh-Hans": "换算值"
+          },
+          "kind": "number"
+        }
+      ],
+      "invalid_input": {
+        "en": "Check the value and the units.",
+        "zh-Hans": "请检查数值和单位。"
+      }
+    },
+    {
+      "id": "convert_mass",
+      "name": {
+        "en": "Convert mass",
+        "zh-Hans": "质量换算"
+      },
+      "description": {
+        "en": "Convert a mass between g, kg, oz and lb.",
+        "zh-Hans": "在克、千克、盎司和磅之间换算质量。"
+      },
+      "inputs": [
+        {
+          "id": "value",
+          "label": {
+            "en": "Value",
+            "zh-Hans": "数值"
+          },
+          "kind": "number",
+          "min": -1000000,
+          "max": 1000000
+        },
+        {
+          "id": "from_unit",
+          "label": {
+            "en": "From",
+            "zh-Hans": "从"
+          },
+          "kind": "choice",
+          "min": 0,
+          "max": 3,
+          "options": [
+            {
+              "en": "g"
+            },
+            {
+              "en": "kg"
+            },
+            {
+              "en": "oz",
+              "zh-Hans": "盎司"
+            },
+            {
+              "en": "lb",
+              "zh-Hans": "磅"
+            }
+          ]
+        },
+        {
+          "id": "to_unit",
+          "label": {
+            "en": "To",
+            "zh-Hans": "转为"
+          },
+          "kind": "choice",
+          "min": 0,
+          "max": 3,
+          "options": [
+            {
+              "en": "g"
+            },
+            {
+              "en": "kg"
+            },
+            {
+              "en": "oz",
+              "zh-Hans": "盎司"
+            },
+            {
+              "en": "lb",
+              "zh-Hans": "磅"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Converted value",
+            "zh-Hans": "换算值"
+          },
+          "kind": "number"
+        }
+      ],
+      "invalid_input": {
+        "en": "Check the value and the units.",
+        "zh-Hans": "请检查数值和单位。"
+      }
+    },
+    {
+      "id": "date_shift",
+      "name": {
+        "en": "Date shift",
+        "zh-Hans": "日期加减"
+      },
+      "description": {
+        "en": "Add or subtract days from a date. Dates are shown as YYYY-MM-DD.",
+        "zh-Hans": "在日期上加或减天数。日期显示为 YYYY-MM-DD。"
+      },
+      "inputs": [
+        {
+          "id": "start_date",
+          "label": {
+            "en": "Start date",
+            "zh-Hans": "起始日期"
+          },
+          "kind": "number",
+          "display": "date",
+          "min": -100000,
+          "max": 100000
+        },
+        {
+          "id": "days",
+          "label": {
+            "en": "Days",
+            "zh-Hans": "天数"
+          },
+          "kind": "number",
+          "min": -100000,
+          "max": 100000
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Date",
+            "zh-Hans": "日期"
+          },
+          "kind": "number",
+          "display": "date"
+        }
+      ],
+      "invalid_input": {
+        "en": "Check the date and the day count.",
+        "zh-Hans": "请检查日期和天数。"
+      }
+    },
+    {
+      "id": "date_span",
+      "name": {
+        "en": "Date span",
+        "zh-Hans": "日期差"
+      },
+      "description": {
+        "en": "Whole days between two dates; negative when the second date is earlier.",
+        "zh-Hans": "两个日期之间的整天数；第二个日期更早时为负数。"
+      },
+      "inputs": [
+        {
+          "id": "from_date",
+          "label": {
+            "en": "From date",
+            "zh-Hans": "起始日期"
+          },
+          "kind": "number",
+          "display": "date",
+          "min": -100000,
+          "max": 100000
+        },
+        {
+          "id": "to_date",
+          "label": {
+            "en": "To date",
+            "zh-Hans": "结束日期"
+          },
+          "kind": "number",
+          "display": "date",
+          "min": -100000,
+          "max": 100000
+        }
+      ],
+      "outputs": [
+        {
+          "label": {
+            "en": "Days between",
+            "zh-Hans": "相隔天数"
+          },
+          "kind": "number"
+        }
+      ],
+      "invalid_input": {
+        "en": "Check both dates.",
+        "zh-Hans": "请检查两个日期。"
       }
     }
   ]
