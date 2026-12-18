@@ -162,6 +162,25 @@ form was opened reports `Changed` and requires a reload; a removed, disabled, co
 over-limit or unavailable store reports `Missing`, `Disabled`, `Conflict`, `Busy`, `TooMany` or
 `Storage`. A missing data directory leaves built-in tools usable and disables local management.
 
+### Error detail
+
+Every host error also carries a short diagnostics `detail` (capped at 240 characters): the
+underlying trap, validation, or I/O error text. The user-facing message is always selected by
+the error kind above and localized by the app; `detail` exists only in logs and diagnostics and
+is never shown in the UI, and guests never see either. Manifest rejections name the first
+violated rules with their field paths in the detail (for example `tools[1].id: duplicate tool
+id`), so an author can find every problem from one log line; the host API also exposes them
+all at once as `Manifest::issues()`.
+
+### Logging
+
+Guests cannot log: they run import-free, and returning `NaN` (incompatible input) versus
+trapping or exhausting fuel is their only signal. The host instead emits `tracing` events for
+call outcomes, including fuel used, and the desktop apps record `plugin.calculate` and
+`plugin.worker` diagnostics events (outcome, error kind, duration) in their F12 debug panels.
+Entered expressions, results, and input values are never written to logs — only ids, counts,
+durations, and error kinds.
+
 ## Compatibility
 
 Host v1 accepts only `api_version: 1`. Increment the API version for any incompatible change to
